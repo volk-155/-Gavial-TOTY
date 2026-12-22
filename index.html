@@ -6,11 +6,11 @@
 <title>Топ-5 года | Гавиал</title>
 <script src="https://telegram.org"></script>
 <style>
-:root{--bg:#0f172a;--card:#1e293b;--accent:#f59e0b;--text:#f8fafc;--muted:#94a3b8;--court:#1e3a5f}
+:root{--bg:#0f172a;--card:#1e293b;--accent:#10b981;--text:#f8fafc;--muted:#94a3b8;--court:#1e3a5f}
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
 body{background:var(--bg);color:var(--text);padding:16px 16px 90px}
 .header{text-align:center;margin-bottom:18px}
-.step-badge{background:rgba(245,158,11,.2);color:var(--accent);padding:4px 12px;border-radius:20px;font-size:12px;font-weight:700;text-transform:uppercase}
+.step-badge{background:rgba(16,185,129,.2);color:var(--accent);padding:4px 12px;border-radius:20px;font-size:12px;font-weight:700;text-transform:uppercase}
 h1{font-size:21px;margin-top:8px;font-weight:800}
 p.sub{color:var(--muted);font-size:13px;margin-top:4px}
 .welcome-card{background:var(--card);border-radius:20px;overflow:hidden;border:2px solid var(--accent);box-shadow:0 10px 30px rgba(0,0,0,.5)}
@@ -21,7 +21,7 @@ p.sub{color:var(--muted);font-size:13px;margin-top:4px}
 .grid{display:grid;grid-template-columns:1fr;gap:14px}
 .grid-players{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .card{background:var(--card);border-radius:16px;overflow:hidden;border:2px solid transparent;transition:.2s;cursor:pointer}
-.card.selected{border-color:var(--accent);box-shadow:0 0 20px rgba(245,158,11,.35)}
+.card.selected{border-color:var(--accent);box-shadow:0 0 20px rgba(16,185,129,.35)}
 .card img{width:100%;height:185px;object-fit:cover;display:block;background:#334155}
 .grid-players .card img{height:175px;object-position:top}
 .card-body{padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
@@ -30,7 +30,7 @@ p.sub{color:var(--muted);font-size:13px;margin-top:4px}
 .card-title{font-size:15px;font-weight:600;line-height:1.35}
 .grid-players .card-title{font-size:13px}
 .check-circle{width:22px;height:22px;border-radius:50%;border:2px solid var(--muted);flex-shrink:0;margin-left:8px;display:flex;align-items:center;justify-content:center;font-size:12px}
-.card.selected .check-circle{background:var(--accent);border-color:var(--accent);color:#000;font-weight:700}
+.card.selected .check-circle{background:var(--accent);border-color:var(--accent);color:#0f172a;font-weight:800}
 .court-wrap{display:flex;flex-direction:column;align-items:center}
 .court{width:100%;max-width:340px;height:340px;background:var(--court);border:3px solid #fff;border-radius:8px;position:relative;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);padding:12px;gap:8px;box-shadow:0 10px 25px rgba(0,0,0,.45)}
 .net{position:absolute;top:0;left:-6px;right:-6px;height:6px;background:#fff}
@@ -39,7 +39,7 @@ p.sub{color:var(--muted);font-size:13px;margin-top:4px}
 .avatar{width:68px;height:68px;border-radius:50%;background:rgba(15,23,42,.85);border:2px dashed #fff;display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff;position:relative}
 .avatar.filled{border:3px solid var(--accent);background:#1e293b}
 .avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:top}
-.cap-badge{position:absolute;top:-4px;right:-4px;background:var(--accent);color:#000;font-size:12px;font-weight:900;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid #0f172a;z-index:5}
+.cap-badge{position:absolute;top:-4px;right:-4px;background:var(--accent);color:#0f172a;font-size:12px;font-weight:900;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid #0f172a;z-index:5}
 .slot-label{background:rgba(15,23,42,.85);padding:2px 8px;border-radius:10px;font-size:10px;font-weight:600;margin-top:5px;text-align:center}
 .libero-box{margin-top:14px;background:var(--card);padding:10px 18px;border-radius:16px;display:flex;align-items:center;gap:14px;border:1px solid #334155;cursor:pointer}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:200;display:flex;align-items:flex-end}
@@ -49,7 +49,7 @@ p.sub{color:var(--muted);font-size:13px;margin-top:4px}
 .cand-item.disabled{opacity:.4;pointer-events:none}
 .cand-item img{width:48px;height:48px;border-radius:50%;object-fit:cover;object-position:top;background:#334155}
 .bottom-bar{position:fixed;bottom:0;left:0;right:0;background:rgba(15,23,42,.95);padding:12px 16px;border-top:1px solid #1e293b;z-index:100;display:flex;gap:10px}
-.btn{width:100%;background:var(--accent);color:#000;border:none;padding:14px;border-radius:12px;font-size:15px;font-weight:800;cursor:pointer}
+.btn{width:100%;background:var(--accent);color:#0f172a;border:none;padding:14px;border-radius:12px;font-size:15px;font-weight:800;cursor:pointer}
 .btn:disabled{background:#334155;color:#64748b}
 .btn-back{width:auto;background:#1e293b;color:#fff;padding:14px 18px}
 .hidden{display:none!important}
@@ -61,7 +61,8 @@ p.sub{color:var(--muted);font-size:13px;margin-top:4px}
 <div id="screen-2" class="hidden"><div class="header"><span class="step-badge">Номинация 2</span><h1>Игрок года • Гавиал</h1><p class="sub">Выбери лучшего игрока команды</p></div><div class="grid-players" id="list-2"></div></div>
 <div id="screen-3" class="hidden"><div class="header"><span class="step-badge">Номинация 3</span><h1>Событие года</h1><p class="sub">Выбери главный момент года</p></div><div class="grid" id="list-3"></div></div>
 <div id="screen-4" class="hidden"><div class="header"><span class="step-badge">Номинация 4</span><h1>Игрок года • Подольск</h1><p class="sub">Выбери лучшего игрока города</p></div><div class="grid-players" id="list-4"></div></div>
-<div id="screen-5" class="hidden"><div class="header"><span class="step-badge">Номинация 5</span><h1>Символическая сборная (общая)</h1><p class="sub" id="court-hint">Нажми на позицию, чтобы выбрать игрока</p></div><div class="court-wrap"><div class="court" id="court-grid"><div class="net"></div><div class="attack-line"></div></div><div class="libero-box" onclick="openPicker('libero')"><div class="avatar" id="av-libero">+</div><div id="lib-info"><div style="font-weight:700;font-size:14px">Либеро</div><div style="font-size:12px;color:var(--muted)">Нажми для выбора</div></div></div></div></div>
+<div id="screen-5" class="hidden"><div class="header"><span class="step-badge">Номинация 5</span><h1>Символическая сборная (общая)</h1><p class="sub" id="hint-5">Нажми на позицию, чтобы выбрать игрока</p></div><div class="court-wrap"><div class="court" id="court-5"><div class="net"></div><div class="attack-line"></div></div><div class="libero-box" onclick="openPicker(5,'libero')"><div class="avatar" id="av-5-libero">+</div><div id="lib-info-5"><div style="font-weight:700;font-size:14px">Либеро</div><div style="font-size:12px;color:var(--muted)">Нажми для выбора</div></div></div></div></div>
+<div id="screen-6" class="hidden"><div class="header"><span class="step-badge">Номинация 6</span><h1>Символическая сборная • Гавиал</h1><p class="sub" id="hint-6">Нажми на позицию, чтобы выбрать игрока</p></div><div class="court-wrap"><div class="court" id="court-6"><div class="net"></div><div class="attack-line"></div></div><div class="libero-box" onclick="openPicker(6,'libero')"><div class="avatar" id="av-6-libero">+</div><div id="lib-info-6"><div style="font-weight:700;font-size:14px">Либеро</div><div style="font-size:12px;color:var(--muted)">Нажми для выбора</div></div></div></div></div>
 <div class="modal hidden" id="modal" onclick="closeModal()"><div class="modal-sheet" onclick="event.stopPropagation()"><div class="modal-head"><h3 id="modal-title">Выбор игрока</h3><span style="color:var(--muted);cursor:pointer;font-size:20px" onclick="closeModal()">✕</span></div><div id="cand-list"></div></div></div>
 <div class="bottom-bar"><button class="btn btn-back hidden" id="back-btn" onclick="goBack()">←</button><button class="btn" id="next-btn" onclick="goNext()">Начать</button></div>
 <script>
@@ -72,23 +73,29 @@ const data={
 3:[{t:'Объединение с Алмазом'},{t:'Третий год подряд золото на первенстве МО'},{t:'Триумф Шабловского и Александрова'},{t:'Пьедестал ПШЛ'},{t:'Бронза на Кубке г.о. Подольск'}],
 4:[{img:'podolsk1.jpg',t:'Зайцев Александр'},{img:'podolsk2.jpg',t:'Алексеев Павел'},{img:'gavial1.jpg',t:'Александров Михаил'},{img:'gavial2.jpg',t:'Шабловский Иван'},{img:'gavial4.jpg',t:'Гаврилин Илья'}]
 };
-const pool={
+const pools={
+5:{
 setter:[{name:'Зайцев',img:'podolsk1.jpg'},{name:'Волков',img:'gavial5.jpg'},{name:'Симаков',img:'simakov.jpg'}],
 opp:[{name:'Александров',img:'gavial1.jpg'},{name:'Малышев',img:'malyshev.jpg'}],
 oh:[{name:'Шабловский',img:'gavial2.jpg'},{name:'Алексеев',img:'podolsk2.jpg'},{name:'Орлов',img:'gavial3.jpg'},{name:'Гераскин',img:'geraskin.jpg'}],
 mb:[{name:'Самохов',img:'samokhov.jpg'},{name:'Василашко',img:'vasilashko.jpg'},{name:'Зорин',img:'zorin.jpg'},{name:'Беляков',img:'belyakov.jpg'}],
 lib:[{name:'Гаврилин',img:'gavial4.jpg'},{name:'Пушкарёв',img:'pushkarev.jpg'}]
+},
+6:{
+setter:[{name:'Волков',img:'gavial5.jpg'},{name:'Симаков',img:'simakov.jpg'}],
+opp:[{name:'Александров',img:'gavial1.jpg'},{name:'Тимошин',img:'timoshin.jpg'},{name:'Пантелеев',img:'panteleev.jpg'}],
+oh:[{name:'Шабловский',img:'gavial2.jpg'},{name:'Александров',img:'gavial1.jpg'},{name:'Орлов',img:'gavial3.jpg'},{name:'Симаков',img:'simakov.jpg'},{name:'Тимошин',img:'timoshin.jpg'}],
+mb:[{name:'Беляков',img:'belyakov.jpg'},{name:'Грекин',img:'grekin.jpg'},{name:'Зитев',img:'zitev.jpg'}],
+lib:[{name:'Гаврилин',img:'gavial4.jpg'},{name:'Пушкарёв',img:'pushkarev.jpg'}]
+}
 };
 const slots=[
-{id:'mb1',role:'Центральный',type:'mb'},
-{id:'oh1',role:'Доигровщик',type:'oh'},
-{id:'set',role:'Связующий',type:'setter'},
-{id:'opp',role:'Диагональный',type:'opp'},
-{id:'oh2',role:'Доигровщик',type:'oh'},
-{id:'mb2',role:'Центральный',type:'mb'}
+{id:'mb1',role:'Центральный',type:'mb'},{id:'oh1',role:'Доигровщик',type:'oh'},{id:'set',role:'Связующий',type:'setter'},
+{id:'opp',role:'Диагональный',type:'opp'},{id:'oh2',role:'Доигровщик',type:'oh'},{id:'mb2',role:'Центральный',type:'mb'}
 ];
-let step=0,cap=null;
-const ans={1:null,2:null,3:null,4:null},team={};
+let step=0;
+const ans={1:null,2:null,3:null,4:null};
+const teams={5:{},6:{}},caps={5:null,6:null};
 [1,2,3,4].forEach(function(s){
 const box=document.getElementById('list-'+s);
 data[s].forEach(function(item){
@@ -103,51 +110,55 @@ c.onclick=function(){box.querySelectorAll('.card').forEach(function(e){e.classLi
 box.appendChild(c);
 });
 });
-const cg=document.getElementById('court-grid');
+[5,6].forEach(function(num){
+const cg=document.getElementById('court-'+num);
 slots.forEach(function(p){
 const s=document.createElement('div');s.className='slot';
-const av=document.createElement('div');av.className='avatar';av.id='av-'+p.id;av.textContent='+';
-const lb=document.createElement('div');lb.className='slot-label';lb.id='lbl-'+p.id;lb.textContent=p.role;
+const av=document.createElement('div');av.className='avatar';av.id='av-'+num+'-'+p.id;av.textContent='+';
+const lb=document.createElement('div');lb.className='slot-label';lb.id='lbl-'+num+'-'+p.id;lb.textContent=p.role;
 s.appendChild(av);s.appendChild(lb);
-s.onclick=function(){openPicker(p.id);};cg.appendChild(s);
+s.onclick=function(){openPicker(num,p.id);};cg.appendChild(s);
 });
-function openPicker(id){
+});
+function openPicker(num,id){
+const team=teams[num],cap=caps[num];
 const type=id==='libero'?'lib':slots.find(function(x){return x.id===id;}).type;
 document.getElementById('modal-title').textContent=id==='libero'?'Выбери Либеро':slots.find(function(x){return x.id===id;}).role;
 const list=document.getElementById('cand-list');list.innerHTML='';
 if(team[id]){if(Object.keys(team).length===7){
 const cb=document.createElement('div');
-cb.style.cssText='background:var(--accent);color:#000;text-align:center;padding:12px;border-radius:12px;margin-bottom:12px;font-size:14px;font-weight:800;cursor:pointer';
+cb.style.cssText='background:var(--accent);color:#0f172a;text-align:center;padding:12px;border-radius:12px;margin-bottom:12px;font-size:14px;font-weight:800;cursor:pointer';
 cb.textContent=cap===id?'Этот игрок уже капитан [C]':'Назначить капитаном [C]';
-cb.onclick=function(){cap=id;closeModal();renderCourt();upd();};
+cb.onclick=function(){caps[num]=id;closeModal();renderCourt(num);upd();};
 list.appendChild(cb);
 }}
 const used=Object.values(team).map(function(x){return x.name;});
-pool[type].forEach(function(cand){
+pools[num][type].forEach(function(cand){
 let dis=false;
 if(used.indexOf(cand.name)!==-1){if(!team[id]||team[id].name!==cand.name){dis=true;}}
 const row=document.createElement('div');row.className='cand-item'+(dis?' disabled':'');
 const im=document.createElement('img');im.src=cand.img;
 const nm=document.createElement('div');nm.style.cssText='font-weight:700;font-size:15px';nm.textContent=cand.name;
 row.appendChild(im);row.appendChild(nm);
-row.onclick=function(){team[id]=cand;if(cap===id)cap=null;closeModal();renderCourt();upd();};
+row.onclick=function(){team[id]=cand;if(caps[num]===id)caps[num]=null;closeModal();renderCourt(num);upd();};
 list.appendChild(row);
 });
 document.getElementById('modal').classList.remove('hidden');
 }
 function closeModal(){document.getElementById('modal').classList.add('hidden');}
-function renderCourt(){
+function renderCourt(num){
+const team=teams[num],cap=caps[num];
 slots.concat([{id:'libero'}]).forEach(function(p){
-const av=document.getElementById('av-'+p.id),lbl=document.getElementById('lbl-'+p.id);
+const av=document.getElementById('av-'+num+'-'+p.id),lbl=document.getElementById('lbl-'+num+'-'+p.id);
 if(team[p.id]){
 av.classList.add('filled');av.innerHTML='';
 const im=document.createElement('img');im.src=team[p.id].img;av.appendChild(im);
 if(cap===p.id){const bd=document.createElement('div');bd.className='cap-badge';bd.textContent='C';av.appendChild(bd);}
 if(lbl)lbl.style.display='none';
-if(p.id==='libero'){const li=document.getElementById('lib-info');li.innerHTML='';const d1=document.createElement('div');d1.style.cssText='font-weight:700;font-size:14px';d1.textContent='Либеро выбран';const d2=document.createElement('div');d2.style.cssText='font-size:12px;color:var(--muted)';d2.textContent='Тапни, чтобы заменить или дать [C]';li.appendChild(d1);li.appendChild(d2);}
+if(p.id==='libero'){const li=document.getElementById('lib-info-'+num);li.innerHTML='';const d1=document.createElement('div');d1.style.cssText='font-weight:700;font-size:14px';d1.textContent='Либеро выбран';const d2=document.createElement('div');d2.style.cssText='font-size:12px;color:var(--muted)';d2.textContent='Тапни, чтобы заменить или дать [C]';li.appendChild(d1);li.appendChild(d2);}
 }
 });
-const n=Object.keys(team).length,h=document.getElementById('court-hint');
+const n=Object.keys(team).length,h=document.getElementById('hint-'+num);
 h.textContent=n<7?'Выбрано '+n+' из 7 игроков':(!cap?'Состав собран! Нажми на любого игрока, чтобы дать [C] или заменить':'Капитан: '+team[cap].name+' (нажми на игрока для смены)');
 }
 function upd(){
@@ -155,9 +166,9 @@ const btn=document.getElementById('next-btn'),back=document.getElementById('back
 const labels={1:'Выбери матч',2:'Выбери игрока Гавиал',3:'Выбери событие',4:'Выбери игрока Подольск'};
 if(step===0){btn.disabled=false;btn.textContent='Начать';}
 else if(step<=4){btn.disabled=!ans[step];btn.textContent=ans[step]?'Далее →':labels[step];}
-else{let ok=false;if(Object.keys(team).length===7){if(cap)ok=true;}btn.disabled=!ok;btn.textContent=ok?'Сборная собрана ✓':'Собери состав и выбери капитана';}
+else{let ok=false;if(Object.keys(teams[step]).length===7){if(caps[step])ok=true;}btn.disabled=!ok;btn.textContent=ok?(step===5?'Далее: Сборная Гавиал →':'Обе сборные собраны ✓'):'Собери состав и выбери капитана';}
 }
-function goNext(){if(step<5){document.getElementById('screen-'+step).classList.add('hidden');step++;document.getElementById('screen-'+step).classList.remove('hidden');upd();window.scrollTo(0,0);}}
+function goNext(){if(step<6){document.getElementById('screen-'+step).classList.add('hidden');step++;document.getElementById('screen-'+step).classList.remove('hidden');upd();window.scrollTo(0,0);}}
 function goBack(){if(step>0){document.getElementById('screen-'+step).classList.add('hidden');step--;document.getElementById('screen-'+step).classList.remove('hidden');upd();window.scrollTo(0,0);}}
 </script>
 </body>
