@@ -1,172 +1,125 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Топ-5 года | Гавиал</title>
-    <script src="https://telegram.org"></script>
-    <style>
-        :root {
-            --bg: #0f172a;
-            --card: #1e293b;
-            --accent: #f59e0b;
-            --text: #f8fafc;
-            --muted: #94a3b8;
-            --court: #ea580c;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-        body { background: var(--bg); color: var(--text); padding: 16px; padding-bottom: 90px; }
-        .header { text-align: center; margin-bottom: 20px; }
-        .step-badge { background: rgba(245, 158, 11, 0.2); color: var(--accent); padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; text-transform: uppercase; }
-        h1 { font-size: 22px; margin-top: 8px; font-weight: 800; }
-        p.sub { color: var(--muted); font-size: 14px; margin-top: 4px; }
-        .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
-        .grid-players { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-        .card { background: var(--card); border-radius: 16px; overflow: hidden; border: 2px solid transparent; transition: 0.2s; cursor: pointer; }
-        .card.selected { border-color: var(--accent); box-shadow: 0 0 20px rgba(245, 158, 11, 0.35); }
-        .card img { width: 100%; height: 185px; object-fit: cover; display: block; background: #334155; }
-        .grid-players .card img { height: 170px; object-position: top; }
-        .card-body { padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; }
-        .grid-players .card-body { padding: 10px 12px; }
-        .card-title { font-size: 15px; font-weight: 600; line-height: 1.3; }
-        .grid-players .card-title { font-size: 14px; }
-        .check-circle { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--muted); flex-shrink: 0; margin-left: 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; }
-        .card.selected .check-circle { background: var(--accent); border-color: var(--accent); color: #000; font-weight: bold; }
-        .court-wrap { display: flex; flex-direction: column; align-items: center; margin-top: 10px; }
-        .court { width: 100%; max-width: 340px; height: 350px; background: var(--court); border: 3px solid #fff; border-radius: 8px; position: relative; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr); padding: 12px; gap: 8px; }
-        .net { position: absolute; top: 0; left: -6px; right: -6px; height: 6px; background: #fff; }
-        .attack-line { position: absolute; top: 33%; left: 0; right: 0; height: 2px; background: rgba(255,255,255,0.7); }
-        .slot { display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 2; cursor: pointer; }
-        .avatar { width: 62px; height: 62px; border-radius: 50%; background: rgba(15, 23, 42, 0.85); border: 2px dashed #fff; display: flex; align-items: center; justify-content: center; font-size: 24px; color: #fff; position: relative; }
-        .avatar.filled { border-style: solid; border-color: var(--accent); background: #1e293b; }
-        .cap-badge { position: absolute; top: -4px; right: -4px; background: var(--accent); color: #000; font-size: 11px; font-weight: 900; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid #0f172a; }
-        .slot-label { background: rgba(15, 23, 42, 0.85); padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 600; margin-top: 5px; text-align: center; max-width: 95px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .libero-box { margin-top: 14px; background: var(--card); padding: 10px 20px; border-radius: 14px; display: flex; align-items: center; gap: 12px; border: 1px solid #334155; cursor: pointer; }
-        .bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(15, 23, 42, 0.95); padding: 12px 16px; border-top: 1px solid #1e293b; z-index: 100; display: flex; gap: 10px; }
-        .btn { width: 100%; background: var(--accent); color: #000; border: none; padding: 14px; border-radius: 12px; font-size: 16px; font-weight: 800; cursor: pointer; }
-        .btn:disabled { background: #334155; color: #64748b; }
-        .btn-back { width: auto; background: #1e293b; color: #fff; padding: 14px 18px; }
-        .hidden { display: none; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Топ-5 года | Гавиал</title>
+<script src="https://telegram.org"></script>
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--accent:#f59e0b;--text:#f8fafc;--muted:#94a3b8;--court:#ea580c}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+body{background:var(--bg);color:var(--text);padding:16px 16px 90px}
+.header{text-align:center;margin-bottom:20px}
+.step-badge{background:rgba(245,158,11,.2);color:var(--accent);padding:4px 12px;border-radius:20px;font-size:12px;font-weight:700;text-transform:uppercase}
+h1{font-size:22px;margin-top:8px;font-weight:800}
+p.sub{color:var(--muted);font-size:14px;margin-top:4px}
+.grid{display:grid;grid-template-columns:1fr;gap:14px}
+.grid-players{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--card);border-radius:16px;overflow:hidden;border:2px solid transparent;transition:.2s;cursor:pointer}
+.card.selected{border-color:var(--accent);box-shadow:0 0 20px rgba(245,158,11,.35)}
+.card img{width:100%;height:185px;object-fit:cover;display:block;background:#334155}
+.grid-players .card img{height:175px;object-position:top}
+.card-body{padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
+.grid-players .card-body{padding:10px}
+.card-title{font-size:15px;font-weight:600;line-height:1.3}
+.grid-players .card-title{font-size:13px}
+.check-circle{width:22px;height:22px;border-radius:50%;border:2px solid var(--muted);flex-shrink:0;margin-left:8px;display:flex;align-items:center;justify-content:center;font-size:12px}
+.card.selected .check-circle{background:var(--accent);border-color:var(--accent);color:#000;font-weight:700}
+.court-wrap{display:flex;flex-direction:column;align-items:center;margin-top:10px}
+.court{width:100%;max-width:340px;height:350px;background:var(--court);border:3px solid #fff;border-radius:8px;position:relative;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);padding:12px;gap:8px}
+.net{position:absolute;top:0;left:-6px;right:-6px;height:6px;background:#fff}
+.attack-line{position:absolute;top:33%;left:0;right:0;height:2px;background:rgba(255,255,255,.7)}
+.slot{display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2;cursor:pointer}
+.avatar{width:62px;height:62px;border-radius:50%;background:rgba(15,23,42,.85);border:2px dashed #fff;display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff;position:relative}
+.avatar.filled{border-style:solid;border-color:var(--accent);background:#1e293b}
+.cap-badge{position:absolute;top:-4px;right:-4px;background:var(--accent);color:#000;font-size:11px;font-weight:900;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid #0f172a}
+.slot-label{background:rgba(15,23,42,.85);padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;margin-top:5px;text-align:center;max-width:95px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.libero-box{margin-top:14px;background:var(--card);padding:10px 20px;border-radius:14px;display:flex;align-items:center;gap:12px;border:1px solid #334155;cursor:pointer}
+.bottom-bar{position:fixed;bottom:0;left:0;right:0;background:rgba(15,23,42,.95);padding:12px 16px;border-top:1px solid #1e293b;z-index:100;display:flex;gap:10px}
+.btn{width:100%;background:var(--accent);color:#000;border:none;padding:14px;border-radius:12px;font-size:16px;font-weight:800;cursor:pointer}
+.btn:disabled{background:#334155;color:#64748b}
+.btn-back{width:auto;background:#1e293b;color:#fff;padding:14px 18px}
+.hidden{display:none}
+</style>
 </head>
 <body>
-    <div id="screen-1">
-        <div class="header">
-            <span class="step-badge">Номинация 1</span>
-            <h1>Матч года</h1>
-            <p class="sub">Нажми на карточку, чтобы выбрать лучший матч</p>
-        </div>
-        <div class="grid" id="list-1"></div>
-    </div>
-
-    <div id="screen-2" class="hidden">
-        <div class="header">
-            <span class="step-badge">Номинация 2</span>
-            <h1>Игрок года • Гавиал</h1>
-            <p class="sub">Выбери лучшего игрока команды</p>
-        </div>
-        <div class="grid-players" id="list-2"></div>
-    </div>
-
-    <div id="screen-3" class="hidden">
-        <div class="header">
-            <span class="step-badge">Превью площадки</span>
-            <h1>Символическая сборная</h1>
-            <p class="sub">Тапни по позиции для теста и выбери капитана [C]</p>
-        </div>
-        <div class="court-wrap">
-            <div class="court" id="court-grid">
-                <div class="net"></div>
-                <div class="attack-line"></div>
-            </div>
-            <div class="libero-box" onclick="toggleDemo('libero')">
-                <div class="avatar" id="av-libero">+</div>
-                <div>
-                    <div style="font-weight:700;font-size:14px;" id="name-libero">Выбрать Либеро</div>
-                    <div style="font-size:12px;color:var(--muted);">Нажми для теста</div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="bottom-bar">
-        <button class="btn btn-back hidden" id="back-btn" onclick="goBack()">←</button>
-        <button class="btn" id="next-btn" disabled onclick="goNext()">Выбери матч</button>
-    </div>
-
-    <script>
-        if (window.Telegram && window.Telegram.WebApp) window.Telegram.WebApp.expand();
-
-        const matches = [
-            { img: 'match1.jpg', title: 'Камбэк с 0:2' },
-            { img: 'match2.jpg', title: 'Камбэк в 3-ей партии с -9 до 33:31' },
-            { img: 'match3.jpg', title: 'Матч за золото на первенстве МО среди юношей до 19 лет' },
-            { img: 'match4.jpg', title: 'Ле Классико' },
-            { img: 'match5.jpg', title: 'Первый тур на Чемпионате МО 2026/2027' }
-        ];
-
-        const gavialPlayers = [
-            { img: 'gavial1.jpg', title: 'Александров Михаил' },
-            { img: 'gavial2.jpg', title: 'Шабловский Иван' },
-            { img: 'gavial3.jpg', title: 'Орлов Алексей' },
-            { img: 'gavial4.jpg', title: 'Гаврилин Илья' },
-            { img: 'gavial5.jpg', title: 'Волков Иван' }
-        ];
-
-        let step = 1;
-        const answers = { match: null, gavial: null };
-
-        function renderCards(items, containerId, key) {
-            const box = document.getElementById(containerId);
-            items.forEach(item => {
-                const c = document.createElement('div');
-                c.className = 'card';
-                c.innerHTML = `<img src="${item.img}" alt=""><div class="card-body"><div class="card-title">${item.title}</div><div class="check-circle">✓</div></div>`;
-                c.onclick = () => {
-                    box.querySelectorAll('.card').forEach(el => el.classList.remove('selected'));
-                    c.classList.add('selected');
-                    answers[key] = item.title;
-                    updateBtn();
-                };
-                box.appendChild(c);
-            });
-        }
-
-        renderCards(matches, 'list-1', 'match');
-        renderCards(gavialPlayers, 'list-2', 'gavial');
-
-        const positions = [
-            { id: 'p4', role: 'Доигровщик 1' }, { id: 'p3', role: 'Центральный 1' }, { id: 'p2', role: 'Диагональный' },
-            { id: 'p5', role: 'Доигровщик 2' }, { id: 'p6', role: 'Центральный 2' }, { id: 'p1', role: 'Связующий' }
-        ];
-        const courtGrid = document.getElementById('court-grid');
-        positions.forEach(p => {
-            const s = document.createElement('div');
-            s.className = 'slot';
-            s.innerHTML = `<div class="avatar" id="av-${p.id}">+</div><div class="slot-label" id="name-${p.id}">${p.role}</div>`;
-            s.onclick = () => toggleDemo(p.id);
-            courtGrid.appendChild(s);
-        });
-
-        function toggleDemo(id) {
-            const av = document.getElementById('av-' + id);
-            const nm = document.getElementById('name-' + id);
-            if (!av.classList.contains('filled')) {
-                av.classList.add('filled');
-                av.innerHTML = '🏐';
-                nm.innerText = 'Игрок (тест)';
-            } else {
-                document.querySelectorAll('.cap-badge').forEach(b => b.remove());
-                av.innerHTML += '<div class="cap-badge">C</div>';
-            }
-        }
-
-        function updateBtn() {
-            const btn = document.getElementById('next-btn');
-            const back = document.getElementById('back-btn');
-            back.classList.toggle('hidden', step === 1);
-            if (step === 1) {
-                btn.disabled = !answers.match;
-                btn.innerText = answers.match ? 'Далее: Игрок года Гавиал →' : 'Выбери матч';
-            } else if (step === 2) {
-                btn.disabled = !answers.gavial;
+<div id="screen-1">
+<div class="header"><span class="step-badge">Номинация 1</span><h1>Матч года</h1><p class="sub">Нажми на карточку, чтобы выбрать лучший матч</p></div>
+<div class="grid" id="list-1"></div>
+</div>
+<div id="screen-2" class="hidden">
+<div class="header"><span class="step-badge">Номинация 2</span><h1>Игрок года • Гавиал</h1><p class="sub">Выбери лучшего игрока команды</p></div>
+<div class="grid-players" id="list-2"></div>
+</div>
+<div id="screen-3" class="hidden">
+<div class="header"><span class="step-badge">Превью площадки</span><h1>Символическая сборная</h1><p class="sub">Тапни по позиции для теста и выбери капитана [C]</p></div>
+<div class="court-wrap">
+<div class="court" id="court-grid"><div class="net"></div><div class="attack-line"></div></div>
+<div class="libero-box" onclick="toggleDemo('libero')"><div class="avatar" id="av-libero">+</div><div><div style="font-weight:700;font-size:14px" id="name-libero">Выбрать Либеро</div><div style="font-size:12px;color:var(--muted)">Нажми для теста</div></div></div>
+</div>
+</div>
+<div class="bottom-bar">
+<button class="btn btn-back hidden" id="back-btn" onclick="goBack()">←</button>
+<button class="btn" id="next-btn" disabled onclick="goNext()">Выбери матч</button>
+</div>
+<script>
+if(window.Telegram&&window.Telegram.WebApp)window.Telegram.WebApp.expand();
+const matches=[
+{img:'match1.jpg',title:'Камбэк с 0:2'},
+{img:'match2.jpg',title:'Камбэк в 3-ей партии с -9 до 33:31'},
+{img:'match3.jpg',title:'Матч за золото на первенстве МО среди юношей до 19 лет'},
+{img:'match4.jpg',title:'Ле Классико'},
+{img:'match5.jpg',title:'Первый тур на Чемпионате МО 2026/2027'}
+];
+const gavial=[
+{img:'gavial1.jpg',title:'Александров Михаил'},
+{img:'gavial2.jpg',title:'Шабловский Иван'},
+{img:'gavial3.jpg',title:'Орлов Алексей'},
+{img:'gavial4.jpg',title:'Гаврилин Илья'},
+{img:'gavial5.jpg',title:'Волков Иван'}
+];
+let step=1;
+const ans={match:null,gavial:null};
+function render(arr,id,key){
+const box=document.getElementById(id);
+arr.forEach(item=>{
+const c=document.createElement('div');
+c.className='card';
+c.innerHTML=`<img src="${item.img}" alt=""><div class="card-body"><div class="card-title">${item.title}</div><div class="check-circle">✓</div></div>`;
+c.onclick=()=>{
+box.querySelectorAll('.card').forEach(e=>e.classList.remove('selected'));
+c.classList.add('selected');
+ans[key]=item.title;
+upd();
+};
+box.appendChild(c);
+});
+}
+render(matches,'list-1','match');
+render(gavial,'list-2','gavial');
+const pos=[{id:'p4',r:'Доигровщик 1'},{id:'p3',r:'Центральный 1'},{id:'p2',r:'Диагональный'},{id:'p5',r:'Доигровщик 2'},{id:'p6',r:'Центральный 2'},{id:'p1',r:'Связующий'}];
+const cg=document.getElementById('court-grid');
+pos.forEach(p=>{
+const s=document.createElement('div');
+s.className='slot';
+s.innerHTML=`<div class="avatar" id="av-${p.id}">+</div><div class="slot-label" id="name-${p.id}">${p.r}</div>`;
+s.onclick=()=>toggleDemo(p.id);
+cg.appendChild(s);
+});
+function toggleDemo(id){
+const av=document.getElementById('av-'+id),nm=document.getElementById('name-'+id);
+if(!av.classList.contains('filled')){av.classList.add('filled');av.innerHTML='🏐';nm.innerText='Игрок (тест)';}
+else{document.querySelectorAll('.cap-badge').forEach(b=>b.remove());av.innerHTML+='<div class="cap-badge">C</div>';}
+}
+function upd(){
+const btn=document.getElementById('next-btn'),back=document.getElementById('back-btn');
+back.classList.toggle('hidden',step===1);
+if(step===1){btn.disabled=!ans.match;btn.innerText=ans.match?'Далее: Игрок года Гавиал →':'Выбери матч';}
+else if(step===2){btn.disabled=!ans.gavial;btn.innerText=ans.gavial?'Далее: превью площадки →':'Выбери игрока';}
+else{btn.disabled=false;btn.innerText='В начало';}
+}
+function goNext(){document.getElementById('screen-'+step).classList.add('hidden');step=step<3?step+1:1;document.getElementById('screen-'+step).classList.remove('hidden');upd();window.scrollTo(0,0);}
+function goBack(){if(step>1){document.getElementById('screen-'+step).classList.add('hidden');step--;document.getElementById('screen-'+step).classList.remove('hidden');upd();window.scrollTo(0,0);}}
+</script>
+</body>
+</html>
