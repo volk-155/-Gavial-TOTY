@@ -21,7 +21,8 @@ p.sub{color:var(--muted);font-size:14px;margin-top:4px}
 .grid-players .card img{height:175px;object-position:top}
 .card-body{padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
 .grid-players .card-body{padding:10px}
-.card-title{font-size:15px;font-weight:600;line-height:1.3}
+.text-card .card-body{padding:16px}
+.card-title{font-size:15px;font-weight:600;line-height:1.35}
 .grid-players .card-title{font-size:13px}
 .check-circle{width:22px;height:22px;border-radius:50%;border:2px solid var(--muted);flex-shrink:0;margin-left:8px;display:flex;align-items:center;justify-content:center;font-size:12px}
 .card.selected .check-circle{background:var(--accent);border-color:var(--accent);color:#000;font-weight:700}
@@ -43,82 +44,39 @@ p.sub{color:var(--muted);font-size:14px;margin-top:4px}
 </style>
 </head>
 <body>
-<div id="screen-1">
-<div class="header"><span class="step-badge">Номинация 1</span><h1>Матч года</h1><p class="sub">Нажми на карточку, чтобы выбрать лучший матч</p></div>
-<div class="grid" id="list-1"></div>
-</div>
-<div id="screen-2" class="hidden">
-<div class="header"><span class="step-badge">Номинация 2</span><h1>Игрок года • Гавиал</h1><p class="sub">Выбери лучшего игрока команды</p></div>
-<div class="grid-players" id="list-2"></div>
-</div>
-<div id="screen-3" class="hidden">
-<div class="header"><span class="step-badge">Превью площадки</span><h1>Символическая сборная</h1><p class="sub">Тапни по позиции для теста и выбери капитана [C]</p></div>
-<div class="court-wrap">
-<div class="court" id="court-grid"><div class="net"></div><div class="attack-line"></div></div>
-<div class="libero-box" onclick="toggleDemo('libero')"><div class="avatar" id="av-libero">+</div><div><div style="font-weight:700;font-size:14px" id="name-libero">Выбрать Либеро</div><div style="font-size:12px;color:var(--muted)">Нажми для теста</div></div></div>
-</div>
-</div>
-<div class="bottom-bar">
-<button class="btn btn-back hidden" id="back-btn" onclick="goBack()">←</button>
-<button class="btn" id="next-btn" disabled onclick="goNext()">Выбери матч</button>
-</div>
+<div id="screen-1"><div class="header"><span class="step-badge">Номинация 1</span><h1>Матч года</h1><p class="sub">Выбери лучший матч сезона</p></div><div class="grid" id="list-1"></div></div>
+<div id="screen-2" class="hidden"><div class="header"><span class="step-badge">Номинация 2</span><h1>Игрок года • Гавиал</h1><p class="sub">Выбери лучшего игрока команды</p></div><div class="grid-players" id="list-2"></div></div>
+<div id="screen-3" class="hidden"><div class="header"><span class="step-badge">Номинация 3</span><h1>Событие года</h1><p class="sub">Выбери главный момент года</p></div><div class="grid" id="list-3"></div></div>
+<div id="screen-4" class="hidden"><div class="header"><span class="step-badge">Номинация 4</span><h1>Игрок года • Подольск</h1><p class="sub">Выбери лучшего игрока города</p></div><div class="grid-players" id="list-4"></div></div>
+<div id="screen-5" class="hidden"><div class="header"><span class="step-badge">Превью площадки</span><h1>Символическая сборная</h1><p class="sub">Тапни по позиции для теста и выбери капитана [C]</p></div><div class="court-wrap"><div class="court" id="court-grid"><div class="net"></div><div class="attack-line"></div></div><div class="libero-box" onclick="toggleDemo('libero')"><div class="avatar" id="av-libero">+</div><div><div style="font-weight:700;font-size:14px" id="name-libero">Выбрать Либеро</div><div style="font-size:12px;color:var(--muted)">Нажми для теста</div></div></div></div></div>
+<div class="bottom-bar"><button class="btn btn-back hidden" id="back-btn" onclick="goBack()">←</button><button class="btn" id="next-btn" disabled onclick="goNext()">Выбери матч</button></div>
 <script>
 if(window.Telegram&&window.Telegram.WebApp)window.Telegram.WebApp.expand();
-const matches=[
-{img:'match1.jpg',title:'Камбэк с 0:2'},
-{img:'match2.jpg',title:'Камбэк в 3-ей партии с -9 до 33:31'},
-{img:'match3.jpg',title:'Матч за золото на первенстве МО среди юношей до 19 лет'},
-{img:'match4.jpg',title:'Ле Классико'},
-{img:'match5.jpg',title:'Первый тур на Чемпионате МО 2026/2027'}
-];
-const gavial=[
-{img:'gavial1.jpg',title:'Александров Михаил'},
-{img:'gavial2.jpg',title:'Шабловский Иван'},
-{img:'gavial3.jpg',title:'Орлов Алексей'},
-{img:'gavial4.jpg',title:'Гаврилин Илья'},
-{img:'gavial5.jpg',title:'Волков Иван'}
-];
-let step=1;
-const ans={match:null,gavial:null};
-function render(arr,id,key){
-const box=document.getElementById(id);
-arr.forEach(item=>{
-const c=document.createElement('div');
-c.className='card';
-c.innerHTML=`<img src="${item.img}" alt=""><div class="card-body"><div class="card-title">${item.title}</div><div class="check-circle">✓</div></div>`;
-c.onclick=()=>{
-box.querySelectorAll('.card').forEach(e=>e.classList.remove('selected'));
-c.classList.add('selected');
-ans[key]=item.title;
-upd();
+const data={
+1:[{img:'match1.jpg',t:'Камбэк с 0:2'},{img:'match2.jpg',t:'Камбэк в 3-ей партии с -9 до 33:31'},{img:'match3.jpg',t:'Матч за золото на первенстве МО среди юношей до 19 лет'},{img:'match4.jpg',t:'Ле Классико'},{img:'match5.jpg',t:'Первый тур на Чемпионате МО 2026/2027'}],
+2:[{img:'gavial1.jpg',t:'Александров Михаил'},{img:'gavial2.jpg',t:'Шабловский Иван'},{img:'gavial3.jpg',t:'Орлов Алексей'},{img:'gavial4.jpg',t:'Гаврилин Илья'},{img:'gavial5.jpg',t:'Волков Иван'}],
+3:[{t:'Объединение с Алмазом'},{t:'Третий год подряд золото на первенстве МО'},{t:'Триумф Шабловского и Александрова'},{t:'Пьедестал ПШЛ'},{t:'Бронза на Кубке г.о. Подольск'}],
+4:[{img:'podolsk1.jpg',t:'Зайцев Александр'},{img:'podolsk2.jpg',t:'Алексеев Павел'},{img:'gavial1.jpg',t:'Александров Михаил'},{img:'gavial2.jpg',t:'Шабловский Иван'},{img:'gavial4.jpg',t:'Гаврилин Илья'}]
 };
+let step=1;
+const ans={1:null,2:null,3:null,4:null};
+const labels={1:'Выбери матч',2:'Выбери игрока Гавиал',3:'Выбери событие',4:'Выбери игрока Подольск'};
+[1,2,3,4].forEach(s=>{
+const box=document.getElementById('list-'+s);
+data[s].forEach(item=>{
+const c=document.createElement('div');
+c.className='card'+(item.img?'':' text-card');
+c.innerHTML=(item.img?`<img src="${item.img}" alt="">`:'')+`<div class="card-body"><div class="card-title">${item.t}</div><div class="check-circle">✓</div></div>`;
+c.onclick=()=>{box.querySelectorAll('.card').forEach(e=>e.classList.remove('selected'));c.classList.add('selected');ans[s]=item.t;upd();};
 box.appendChild(c);
 });
-}
-render(matches,'list-1','match');
-render(gavial,'list-2','gavial');
+});
 const pos=[{id:'p4',r:'Доигровщик 1'},{id:'p3',r:'Центральный 1'},{id:'p2',r:'Диагональный'},{id:'p5',r:'Доигровщик 2'},{id:'p6',r:'Центральный 2'},{id:'p1',r:'Связующий'}];
 const cg=document.getElementById('court-grid');
-pos.forEach(p=>{
-const s=document.createElement('div');
-s.className='slot';
-s.innerHTML=`<div class="avatar" id="av-${p.id}">+</div><div class="slot-label" id="name-${p.id}">${p.r}</div>`;
-s.onclick=()=>toggleDemo(p.id);
-cg.appendChild(s);
-});
-function toggleDemo(id){
-const av=document.getElementById('av-'+id),nm=document.getElementById('name-'+id);
-if(!av.classList.contains('filled')){av.classList.add('filled');av.innerHTML='🏐';nm.innerText='Игрок (тест)';}
-else{document.querySelectorAll('.cap-badge').forEach(b=>b.remove());av.innerHTML+='<div class="cap-badge">C</div>';}
-}
-function upd(){
-const btn=document.getElementById('next-btn'),back=document.getElementById('back-btn');
-back.classList.toggle('hidden',step===1);
-if(step===1){btn.disabled=!ans.match;btn.innerText=ans.match?'Далее: Игрок года Гавиал →':'Выбери матч';}
-else if(step===2){btn.disabled=!ans.gavial;btn.innerText=ans.gavial?'Далее: превью площадки →':'Выбери игрока';}
-else{btn.disabled=false;btn.innerText='В начало';}
-}
-function goNext(){document.getElementById('screen-'+step).classList.add('hidden');step=step<3?step+1:1;document.getElementById('screen-'+step).classList.remove('hidden');upd();window.scrollTo(0,0);}
+pos.forEach(p=>{const s=document.createElement('div');s.className='slot';s.innerHTML=`<div class="avatar" id="av-${p.id}">+</div><div class="slot-label" id="name-${p.id}">${p.r}</div>`;s.onclick=()=>toggleDemo(p.id);cg.appendChild(s);});
+function toggleDemo(id){const av=document.getElementById('av-'+id),nm=document.getElementById('name-'+id);if(!av.classList.contains('filled')){av.classList.add('filled');av.innerHTML='🏐';nm.innerText='Игрок (тест)';}else{document.querySelectorAll('.cap-badge').forEach(b=>b.remove());av.innerHTML+='<div class="cap-badge">C</div>';}}
+function upd(){const btn=document.getElementById('next-btn'),back=document.getElementById('back-btn');back.classList.toggle('hidden',step===1);if(step<=4){btn.disabled=!ans[step];btn.innerText=ans[step]?'Далее →':labels[step];}else{btn.disabled=false;btn.innerText='В начало';}}
+function goNext(){document.getElementById('screen-'+step).classList.add('hidden');step=step<5?step+1:1;document.getElementById('screen-'+step).classList.remove('hidden');upd();window.scrollTo(0,0);}
 function goBack(){if(step>1){document.getElementById('screen-'+step).classList.add('hidden');step--;document.getElementById('screen-'+step).classList.remove('hidden');upd();window.scrollTo(0,0);}}
 </script>
 </body>
