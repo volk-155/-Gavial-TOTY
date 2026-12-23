@@ -129,3 +129,110 @@ mb:[{name:'Беляков',img:'belyakov.jpg'},{name:'Грекин',img:'grekin.
 lib:[{name:'Гаврилин',img:'gavial4.jpg'},{name:'Пушкарёв',img:'pushkarev.jpg'}]
 }
 };
+const slots=[
+{id:'mb1',role:'Центральный',type:'mb'},{id:'oh1',role:'Доигровщик',type:'oh'},{id:'set',role:'Связующий',type:'setter'},
+{id:'opp',role:'Диагональный',type:'opp'},{id:'oh2',role:'Доигровщик',type:'oh'},{id:'mb2',role:'Центральный',type:'mb'}
+];
+let step=0;
+const ans={1:null,2:null,3:null,4:null,6:null,7:null,9:null};
+const teams={5:{},8:{}},caps={5:null,8:null};
+[1,2,3,4,6,7,9].forEach(function(s){
+const box=document.getElementById('list-'+s);
+data[s].forEach(function(item){
+const c=document.createElement('div');
+c.className='card'+(item.img?'':' text-card');
+if(item.img){const im=document.createElement('img');im.src=item.img;c.appendChild(im);}
+const bd=document.createElement('div');bd.className='card-body';
+const txtWrap=document.createElement('div');
+const tt=document.createElement('div');tt.className='card-title';tt.textContent=item.t;txtWrap.appendChild(tt);
+if(item.sub){const sb=document.createElement('div');sb.className='card-sub';sb.textContent=item.sub;txtWrap.appendChild(sb);}
+const cc=document.createElement('div');cc.className='check-circle';cc.textContent='✓';
+bd.appendChild(txtWrap);bd.appendChild(cc);c.appendChild(bd);
+c.onclick=function(){box.querySelectorAll('.card').forEach(function(e){e.classList.remove('selected');});c.classList.add('selected');ans[s]=item.t;upd();};
+box.appendChild(c);
+});
+});
+[5,8].forEach(function(num){
+const cg=document.getElementById('court-'+num);
+slots.forEach(function(p){
+const s=document.createElement('div');s.className='slot';
+const av=document.createElement('div');av.className='avatar';av.id='av-'+num+'-'+p.id;av.textContent='+';
+const lb=document.createElement('div');lb.className='slot-label';lb.id='lbl-'+num+'-'+p.id;lb.textContent=p.role;
+s.appendChild(av);s.appendChild(lb);
+s.onclick=function(){openPicker(num,p.id);};cg.appendChild(s);
+});
+});
+function openPicker(num,id){
+const team=teams[num],cap=caps[num];
+const type=id==='libero'?'lib':slots.find(function(x){return x.id===id;}).type;
+document.getElementById('modal-title').textContent=id==='libero'?'Выбери Либеро':slots.find(function(x){return x.id===id;}).role;
+const list=document.getElementById('cand-list');list.innerHTML='';
+if(team[id]){if(Object.keys(team).length===7){
+const cb=document.createElement('div');
+cb.style.cssText='background:var(--accent);color:#0f172a;text-align:center;padding:12px;border-radius:12px;margin-bottom:12px;font-size:14px;font-weight:800;cursor:pointer';
+cb.textContent=cap===id?'Этот игрок уже капитан [C]':'Назначить капитаном [C]';
+cb.onclick=function(){caps[num]=id;closeModal();renderCourt(num);upd();};
+list.appendChild(cb);
+}}
+const used=Object.values(team).map(function(x){return x.name;});
+pools[num][type].forEach(function(cand){
+let dis=false;
+if(used.indexOf(cand.name)!==-1){if(!team[id]||team[id].name!==cand.name){dis=true;}}
+const row=document.createElement('div');row.className='cand-item'+(dis?' disabled':'');
+const im=document.createElement('img');im.src=cand.img;
+const nm=document.createElement('div');nm.style.cssText='font-weight:700;font-size:15px';nm.textContent=cand.name;
+row.appendChild(im);row.appendChild(nm);
+row.onclick=function(){team[id]=cand;if(caps[num]===id)caps[num]=null;closeModal();renderCourt(num);upd();};
+list.appendChild(row);
+});
+document.getElementById('modal').classList.remove('hidden');
+}
+function closeModal(){document.getElementById('modal').classList.add('hidden');}
+function renderCourt(num){
+const team=teams[num],cap=caps[num];
+slots.concat([{id:'libero'}]).forEach(function(p){
+const av=document.getElementById('av-'+num+'-'+p.id),lbl=document.getElementById('lbl-'+num+'-'+p.id);
+if(team[p.id]){
+av.classList.add('filled');av.innerHTML='';
+const im=document.createElement('img');im.src=team[p.id].img;av.appendChild(im);
+if(cap===p.id){const bd=document.createElement('div');bd.className='cap-badge';bd.textContent='C';av.appendChild(bd);}
+if(lbl)lbl.style.display='none';
+if(p.id==='libero'){const li=document.getElementById('lib-info-'+num);li.innerHTML='';const d1=document.createElement('div');d1.style.cssText='font-weight:700;font-size:14px';d1.textContent='Либеро выбран';const d2=document.createElement('div');d2.style.cssText='font-size:12px;color:var(--muted)';d2.textContent='Тапни, чтобы заменить или дать [C]';li.appendChild(d1);li.appendChild(d2);}
+}
+});
+const n=Object.keys(team).length,h=document.getElementById('hint-'+num);
+h.textContent=n<7?'Выбрано '+n+' из 7 игроков':(!cap?'Состав собран! Нажми на любого игрока, чтобы дать [C] или заменить':'Капитан: '+team[cap].name+' (нажми на игрока для смены)');
+}
+function formatTeam(num){
+const t=teams[num],c=caps[num];
+return Object.keys(t).map(function(k){return t[k].name+(k===c?' [C]':'');}).join(', ');
+}
+function buildSummary(){
+const box=document.getElementById('summary-content');
+const rows=[
+{l:'Матч года',v:ans[1]},
+{l:'Игрок года • Гавиал',v:ans[2]},
+{l:'Событие года',v:ans[3]},
+{l:'Игрок года • Подольск',v:ans[4]},
+{l:'Символическая сборная (общая)',v:formatTeam(5)},
+{l:'Прорыв года',v:ans[6]},
+{l:'Джокер года',v:ans[7]},
+{l:'Символическая сборная • Гавиал',v:formatTeam(8)},
+{l:'Любимый игрок',v:ans[9]}
+];
+box.innerHTML='<div class="summary-box">'+rows.map(function(r){return '<div class="sum-row"><div class="sum-lbl">'+r.l+'</div><div class="sum-val">'+r.v+'</div></div>';}).join('')+'</div>';
+}
+function upd(){
+const btn=document.getElementById('next-btn'),back=document.getElementById('back-btn');
+back.classList.toggle('hidden',step===0);
+btn.classList.toggle('hidden',step===10);
+const labels={1:'Выбери матч',2:'Выбери игрока Гавиал',3:'Выбери событие',4:'Выбери игрока Подольск',6:'Выбери прорыв года',7:'Выбери джокера года',9:'Выбери любимого игрока'};
+if(step===0){btn.disabled=false;btn.textContent='Начать';}
+else if(step===5||step===8){let ok=false;if(Object.keys(teams[step]).length===7){if(caps[step])ok=true;}btn.disabled=!ok;btn.textContent=ok?'Далее →':'Собери состав и выбери капитана';}
+else if(step<10){btn.disabled=!ans[step];btn.textContent=ans[step]?(step===9?'Завершить и показать итоги ✓':'Далее →'):labels[step];}
+}
+function goNext(){if(step<10){document.getElementById('screen-'+step).classList.add('hidden');step++;if(step===10)buildSummary();document.getElementById('screen-'+step).classList.remove('hidden');upd();window.scrollTo(0,0);}}
+function goBack(){if(step>0){document.getElementById('screen-'+step).classList.add('hidden');step--;document.getElementById('screen-'+step).classList.remove('hidden');upd();window.scrollTo(0,0);}}
+</script>
+</body>
+</html>
