@@ -81,3 +81,51 @@ p.sub{color:var(--muted);font-size:13px;margin-top:4px}
 <div id="screen-10" class="hidden"><div class="header"><span class="step-badge">Готово!</span><h1>Твои итоги года</h1><p class="sub">Сделай скриншот и поделись в комментариях!</p></div><div id="summary-content"></div></div>
 <div class="modal hidden" id="modal" onclick="closeModal()"><div class="modal-sheet" onclick="event.stopPropagation()"><div class="modal-head"><h3 id="modal-title">Выбор игрока</h3><span style="color:var(--muted);cursor:pointer;font-size:20px" onclick="closeModal()">✕</span></div><div id="cand-list"></div></div></div>
 <div class="bottom-bar"><button class="btn btn-back hidden" id="back-btn" onclick="goBack()">←</button><button class="btn" id="next-btn" onclick="goNext()">Начать</button></div>
+<script>
+if(window.Telegram){if(window.Telegram.WebApp){window.Telegram.WebApp.expand();}}
+const data={
+1:[{img:'match1.jpg',t:'Камбэк с 0:2'},{img:'match2.jpg',t:'Камбэк в 3-ей партии с -9 до 33:31'},{img:'match3.jpg',t:'Матч за золото на первенстве МО среди юношей до 19 лет'},{img:'match4.jpg',t:'Ле Классико'},{img:'match5.jpg',t:'Первый тур на Чемпионате МО 2026/2027'}],
+2:[{img:'gavial1.jpg',t:'Александров Михаил'},{img:'gavial2.jpg',t:'Шабловский Иван'},{img:'gavial3.jpg',t:'Орлов Алексей'},{img:'gavial4.jpg',t:'Гаврилин Илья'},{img:'gavial5.jpg',t:'Волков Иван'}],
+3:[{t:'Объединение с Алмазом'},{t:'Третий год подряд золото на первенстве МО'},{t:'Триумф Шабловского и Александрова'},{t:'Пьедестал ПШЛ'},{t:'Бронза на Кубке г.о. Подольск'}],
+4:[{img:'podolsk1.jpg',t:'Зайцев Александр'},{img:'podolsk2.jpg',t:'Алексеев Павел'},{img:'gavial1.jpg',t:'Александров Михаил'},{img:'gavial2.jpg',t:'Шабловский Иван'},{img:'gavial4.jpg',t:'Гаврилин Илья'}],
+6:[
+{img:'break_duo.jpg',t:'Александров Михаил и Гаврилин Илья',sub:'Путь от игроков ротации до железной основы сборной г. Подольск'},
+{img:'dukov.jpg',t:'Дуков Егор',sub:'Переход из «Пульса» в «Пахру-Истину» и дебют на Чемпионате МО'},
+{img:'timoshin.jpg',t:'Тимошин Егор',sub:'Попадание в сборную Московской области (U-18)'},
+{img:'gavial2.jpg',t:'Шабловский Иван',sub:'Регулярное участие в турнирах АСТ по пляжному волейболу'},
+{img:'grekin.jpg',t:'Грекин Александр',sub:'Дебют на Чемпионате МО за сборную г. Домодедово'},
+{img:'simakov.jpg',t:'Симаков Вадим',sub:'Стал капитаном и главным лидером команды «Пахра-09»'}
+],
+7:[
+{img:'panteleev.jpg',t:'Пантелеев Аркадий',sub:'Гавиал'},
+{img:'gavial5.jpg',t:'Волков Иван',sub:'Чемпионат МО'},
+{img:'zaytsev_r.jpg',t:'Зайцев Роман',sub:'Чемпионат МО • Пахра-Истина'},
+{img:'buryakov.jpg',t:'Буряков Павел',sub:'Чемпион МО • Пахра-Истина'}
+],
+9:[
+{img:'gavial1.jpg',t:'Александров'},{img:'gavial2.jpg',t:'Шабловский'},{img:'gavial3.jpg',t:'Орлов'},
+{img:'gavial4.jpg',t:'Гаврилин'},{img:'gavial5.jpg',t:'Волков'},{img:'podolsk1.jpg',t:'Зайцев А.'},
+{img:'podolsk2.jpg',t:'Алексеев'},{img:'simakov.jpg',t:'Симаков'},{img:'malyshev.jpg',t:'Малышев'},
+{img:'geraskin.jpg',t:'Гераскин'},{img:'timokhin.jpg',t:'Тимохин'},{img:'samokhov.jpg',t:'Самохов'},
+{img:'vasilashko.jpg',t:'Василашко'},{img:'zorin.jpg',t:'Зорин'},{img:'belyakov.jpg',t:'Беляков'},
+{img:'pushkarev.jpg',t:'Пушкарёв'},{img:'timoshin.jpg',t:'Тимошин'},{img:'panteleev.jpg',t:'Пантелеев'},
+{img:'grekin.jpg',t:'Грекин'},{img:'zitev.jpg',t:'Зитев'},{img:'dukov.jpg',t:'Дуков'},
+{img:'zaytsev_r.jpg',t:'Зайцев Р.'},{img:'buryakov.jpg',t:'Буряков'}
+]
+};
+const pools={
+5:{
+setter:[{name:'Зайцев А.',img:'podolsk1.jpg'},{name:'Волков',img:'gavial5.jpg'},{name:'Симаков',img:'simakov.jpg'}],
+opp:[{name:'Александров',img:'gavial1.jpg'},{name:'Малышев',img:'malyshev.jpg'}],
+oh:[{name:'Шабловский',img:'gavial2.jpg'},{name:'Алексеев',img:'podolsk2.jpg'},{name:'Орлов',img:'gavial3.jpg'},{name:'Гераскин',img:'geraskin.jpg'},{name:'Тимохин',img:'timokhin.jpg'}],
+mb:[{name:'Самохов',img:'samokhov.jpg'},{name:'Василашко',img:'vasilashko.jpg'},{name:'Зорин',img:'zorin.jpg'},{name:'Беляков',img:'belyakov.jpg'}],
+lib:[{name:'Гаврилин',img:'gavial4.jpg'},{name:'Пушкарёв',img:'pushkarev.jpg'}]
+},
+8:{
+setter:[{name:'Волков',img:'gavial5.jpg'},{name:'Симаков',img:'simakov.jpg'}],
+opp:[{name:'Александров',img:'gavial1.jpg'},{name:'Тимошин',img:'timoshin.jpg'},{name:'Пантелеев',img:'panteleev.jpg'}],
+oh:[{name:'Шабловский',img:'gavial2.jpg'},{name:'Александров',img:'gavial1.jpg'},{name:'Орлов',img:'gavial3.jpg'},{name:'Симаков',img:'simakov.jpg'},{name:'Тимошин',img:'timoshin.jpg'}],
+mb:[{name:'Беляков',img:'belyakov.jpg'},{name:'Грекин',img:'grekin.jpg'},{name:'Зитев',img:'zitev.jpg'}],
+lib:[{name:'Гаврилин',img:'gavial4.jpg'},{name:'Пушкарёв',img:'pushkarev.jpg'}]
+}
+};
